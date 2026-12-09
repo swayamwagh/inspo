@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Inspire Gym</title>
+<meta name="claude:search" content="A link page for Inspire Gym in Dighori, Nagpur, tagline Keep Fit, Stay Fresh. Five boxes: Google review, Instagram, WhatsApp, membership plans and more. Clean white and black with orange accents and bold Montserrat type, plus a separate plans page.">
+<meta name="description" content="Inspire Gym, Dighori, Nagpur. Keep Fit, Stay Fresh.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;800&display=swap">
+<style>
+:root{--theme:#d9611f;--ink:#000;--sub:#5c5c5c;--tint:#f5f5f5;--font:"Montserrat",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.5 var(--font);min-height:100vh}
+[hidden]{display:none!important}
+
+/* Home */
+.wrap{max-width:560px;margin:0 auto;padding:64px 22px 32px}
+header{margin-bottom:40px}
+h1{font:800 clamp(2rem,9vw,3.2rem)/1.05 var(--font);margin:0 0 14px;letter-spacing:-.01em}
+.tag{margin:0;color:var(--sub);font-size:1.05rem;max-width:30ch}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.box{display:flex;flex-direction:column;gap:24px;padding:20px;background:#fff;border:1.5px solid #000;border-radius:16px;color:var(--ink);text-decoration:none;transition:background .15s,transform .15s}
+.box:hover{background:var(--tint)}
+.box:active{transform:scale(.98)}
+.box:focus-visible,.back:focus-visible,.tier:focus-visible{outline:2px solid var(--theme);outline-offset:3px}
+.ico{width:48px;height:48px;border-radius:50%;background:var(--theme);color:#fff;display:grid;place-items:center}
+.ico svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.box b{display:block;font-weight:700;font-size:1rem;line-height:1.2}
+.box span{display:block;margin-top:3px;font-size:.85rem;color:var(--sub);overflow-wrap:anywhere}
+.more{grid-column:1/-1;flex-direction:row;align-items:center;gap:16px}
+footer{text-align:center;color:var(--sub);font-size:.82rem;padding:40px 0 0}
+
+/* Plans page */
+.page{max-width:560px;margin:0 auto;padding:36px 22px 40px}
+.back{display:inline-block;color:#000;text-decoration:none;font-weight:700;margin-bottom:26px;padding:8px 0}
+.page h2{font:800 clamp(1.8rem,8vw,2.8rem)/1.05 var(--font);margin:0 0 10px}
+.lead{color:var(--sub);margin:0 0 28px}
+.tier{position:relative;display:block;padding:22px;margin:0 0 14px;border:1.5px solid #000;border-radius:18px;color:#000;text-decoration:none}
+.tier:hover{background:var(--tint)}
+.tier .nm{font-weight:700;font-size:1.05rem}
+.tier .pr{font:800 2.6rem/1 var(--font);color:var(--theme);margin:10px 0 4px}
+.tier .pm{color:var(--sub);font-size:.9rem}
+.tier .go{display:block;margin-top:18px;padding:13px;border-radius:999px;background:var(--theme);color:#fff;text-align:center;font-weight:700}
+.tier .best{position:absolute;top:20px;right:20px;font-size:.75rem;font-weight:700;padding:4px 10px;border-radius:999px;background:#000;color:#fff}
+
+@media (prefers-reduced-motion:reduce){.box{transition:none}}
+</style>
+</head>
+<body>
+
+<!-- HOME -->
+<div class="wrap" id="home">
+  <header>
+    <h1 id="name"></h1>
+    <p class="tag" id="tagline"></p>
+  </header>
+
+  <main>
+    <div class="grid">
+      <a class="box" id="review" target="_blank" rel="noopener">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></div>
+        <div><b>Leave a review</b><span>Rate us on Google</span></div>
+      </a>
+      <a class="box" id="insta" target="_blank" rel="noopener">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6"/></svg></div>
+        <div><b>Instagram</b><span id="instaHandle"></span></div>
+      </a>
+      <a class="box" id="wa" target="_blank" rel="noopener">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-4.2A8 8 0 1 1 8.4 19z"/><path d="M9 9c0 3 3 6 6 6l1-1.5-2-1-1 .7c-1-.4-1.8-1.2-2.2-2.2l.7-1-1-2z"/></svg></div>
+        <div><b>WhatsApp</b><span id="waNum"></span></div>
+      </a>
+      <a class="box" id="plansBtn" href="#plans">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M9 4h6v3H9zM7 5.5H5V21h14V5.5h-2M9 12h6M9 16h4"/></svg></div>
+        <div><b>Plans</b><span>From &#8377;1,000 a month</span></div>
+      </a>
+      <a class="box more" id="more" target="_blank" rel="noopener">
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg></div>
+        <div><b>More</b><span>Location, directions and timings</span></div>
+      </a>
+    </div>
+  </main>
+  <footer id="foot"></footer>
+</div>
+
+<!-- PLANS PAGE -->
+<section class="page" id="plansPage" hidden>
+  <a class="back" href="#home">&larr; Back</a>
+  <h2>Membership plans</h2>
+  <p class="lead">Pick a plan, then join on WhatsApp.</p>
+  <div id="plans"></div>
+</section>
+
+<script>
+// ===== Edit your details here =====
+var GYM = {
+  name: "Inspire Gym",
+  tagline: "Keep Fit, Stay Fresh",
+  instagram: "inspiregym369",
+  whatsapp: "919960748882",            // country code + number, no + or spaces
+  whatsappShow: "+91 99607 48882",
+  placeId: "ChIJ_5nWXZa41DsRMZajIKErcFw", // Google Place ID for the review page
+  mapUrl: "https://www.google.com/maps/search/?api=1&query=Inspire+Gym+Vaibhav+Nagar+Narsala+Road+Dighori+Nagpur"
+};
+// [plan name, months, price in rupees]
+var PLANS = [["1 Month", 1, 1000], ["3 Months", 3, 2500], ["6 Months", 6, 4500]];
+// ==================================
+
+function $(id){ return document.getElementById(id); }
+
+document.title = GYM.name;
+$("name").textContent = GYM.name;
+$("tagline").textContent = GYM.tagline;
+$("review").href = "https://search.google.com/local/writereview?placeid=" + encodeURIComponent(GYM.placeId);
+$("insta").href = "https://instagram.com/" + GYM.instagram;
+$("instaHandle").textContent = "@" + GYM.instagram;
+$("wa").href = "https://wa.me/" + GYM.whatsapp + "?text=" + encodeURIComponent("Hi, I would like to know about " + GYM.name + ".");
+$("waNum").textContent = GYM.whatsappShow;
+$("more").href = GYM.mapUrl;
+$("foot").textContent = "\u00A9 " + new Date().getFullYear() + " " + GYM.name;
+
+PLANS.forEach(function(p){
+  var price = "\u20B9" + p[2].toLocaleString("en-IN");
+  var perMonth = p[1] > 1 ? "\u20B9" + Math.round(p[2] / p[1]).toLocaleString("en-IN") + " a month" : "Pay month to month";
+  var a = document.createElement("a");
+  a.className = "tier";
+  a.target = "_blank";
+  a.rel = "noopener";
+  a.href = "https://wa.me/" + GYM.whatsapp + "?text=" + encodeURIComponent("Hi, I would like to join the " + p[0] + " plan (" + price + ") at " + GYM.name + ".");
+  a.innerHTML = (p[1] === 6 ? '<span class="best">Best value</span>' : "") +
+    '<div class="nm">' + p[0] + '</div><div class="pr">' + price + '</div><div class="pm">' + perMonth + '</div><span class="go">Join on WhatsApp</span>';
+  $("plans").appendChild(a);
+});
+
+// Simple router: #plans shows the plans page, anything else shows home
+function route(){
+  var onPlans = location.hash === "#plans";
+  $("plansPage").hidden = !onPlans;
+  $("home").hidden = onPlans;
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
